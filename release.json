@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "applicationId": "com.notthereyet.app",
+  "versionName": "1.2",
+  "publishedAt": "2026-12-28",
+  "notes": [
+    "Settings now includes App updates.",
+    "Feature updates download and apply after a restart.",
+    "Existing on-device records are preserved.",
+    "Public packages contain app features only, with no personal setup or records."
+  ],
+  "web": {
+    "versionCode": 12,
+    "minNativeVersionCode": 3,
+    "file": "web-12.zip",
+    "bytes": 790365,
+    "sha256": "27c63dbfedfe587d9f9664622bc686744e6da0a345845849ac10a4c8e1dd77bd"
+  },
+  "android": {
+    "versionCode": 3,
+    "versionName": "1.2",
+    "url": "https://github.com/Sameer-khatri/not-there-yet-updates/releases/download/v1.2/Not-There-Yet-1.2.apk",
+    "bytes": 1070976,
+    "sha256": "a0980c9d39d740eeaff212ac1a4bb4815760a03ea31cdfc24a2ebae27c148481"
+  }
+}

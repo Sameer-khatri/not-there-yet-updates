@@ -1,0 +1,7 @@
+*.jks
+*.keystore
+signing-password.txt
+initial-state.json
+*backup*
+*.apk
+.env*
