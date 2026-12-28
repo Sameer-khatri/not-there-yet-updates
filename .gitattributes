@@ -1,0 +1,4 @@
+release.json -text
+release.sig -text
+*.zip -text
+*.png -text
