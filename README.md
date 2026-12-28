@@ -18,7 +18,7 @@ use an APK download and Android's installation confirmation.
 
 ## Published files
 
-`web-13.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
+`web-14.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
 describes a release. `release.sig` is its detached SHA256withRSA signature, checked
 against a public key pinned in the Android app. The private signing key is not here.
 
@@ -55,3 +55,13 @@ check for updates, download the feature update, and tap Restart and apply.
 Android Digital Wellbeing uses midnight calendar totals. Selecting another cutoff
 in this app does not change Android's own tracking boundary. Screen time here is
 entered manually and should cover the app day you select.
+
+## Feature release 1.4 — Progress audit
+
+Adds consistent grouped reports and fixes streak history, actual workout accounting,
+personal records, missing-vs-zero averages, future plans, date navigation, review
+history and new reading-completion source tracking. See [PROGRESS.md](PROGRESS.md)
+for the metric definitions and validation scope.
+
+Install from Settings → App updates. The Android 1.2 APK and signing identity are
+unchanged. This full feature package includes the previous 1.3 features.

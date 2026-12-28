@@ -1,21 +1,22 @@
 {
   "schemaVersion": 1,
   "applicationId": "com.notthereyet.app",
-  "versionName": "1.3",
+  "versionName": "1.4",
   "publishedAt": "2026-12-28",
   "notes": [
-    "Home now has a Day starts control. Midnight is the default; your chosen cutoff stays active until changed.",
-    "Habits, daily logs, streaks, reports and reminders follow the selected personal-day boundary.",
-    "Growth → Daily logs now has editable screen time, split into total, useful/work and scrolling/distraction.",
-    "Progress shows total and breakdown averages using logged days only. Existing records are preserved.",
-    "Sleep uses a wake-up date and correctly handles both after-midnight and overnight sleep."
+    "Progress now groups habits/practice, training, health/screen and recorded money.",
+    "Future plans, duplicate records and missing values no longer inflate actual totals. Zero entries remain distinct from missing data.",
+    "Workout days, actual sessions and routine completions are separate. Personal records include modern saved sessions and exclude future/planned training.",
+    "Streak history includes paused/resumed routines, excludes unscheduled days, and respects the selected date and personal-day cutoff.",
+    "Period comparisons use matching day counts. Recorded-day history opens the correct date. Vocabulary review history and new auto-reading evidence stay consistent after edits/deletions.",
+    "28 automated Progress scenarios and phone-layout/browser checks passed. Existing records and preferences are preserved."
   ],
   "web": {
-    "versionCode": 13,
+    "versionCode": 14,
     "minNativeVersionCode": 3,
-    "file": "web-13.zip",
-    "bytes": 794658,
-    "sha256": "a7e2fdac49cb3d8f8f7d0e47ee2641e51dd66eeb4e0dff25aba047305153174b"
+    "file": "web-14.zip",
+    "bytes": 797637,
+    "sha256": "ff016d9b06d863ff52592a4336c36659a66e57f5fbeff3c1b4561309d3afa035"
   },
   "android": {
     "versionCode": 3,
