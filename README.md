@@ -18,7 +18,7 @@ use an APK download and Android's installation confirmation.
 
 ## Published files
 
-`web-12.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
+`web-13.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
 describes a release. `release.sig` is its detached SHA256withRSA signature, checked
 against a public key pinned in the Android app. The private signing key is not here.
 
@@ -35,3 +35,23 @@ or its release APK. Those records remain on the device. Update checks download p
 release files and do not upload the app database. See [PRIVACY.md](PRIVACY.md).
 
 The original Android 1.1 APK has no feature updater. Install 1.2 once to add it.
+
+## Feature release 1.3
+
+No additional APK is needed after installing Android 1.2. In Settings → App updates,
+check for updates, download the feature update, and tap Restart and apply.
+
+- Home → Day starts: choose midnight, 2 AM, 3 AM, 4 AM or another listed time.
+  Midnight remains the default for everyone. The selection is saved locally and
+  persists until changed. Existing dated records are not moved or erased.
+- Growth → Daily logs → Screen time: enter a total and optionally separate useful
+  work from scrolling. Unallocated time remains unclassified. It never completes
+  habits automatically.
+- Progress → Screen avg: total and classified averages use only recorded days.
+  Missing entries are not counted as zero. Tap the statistic to add or edit an entry.
+- Body → Health → Sleep: select the wake-up calendar date. Sleep is attributed to
+  the app day of waking; time calculations support bedtimes after midnight.
+
+Android Digital Wellbeing uses midnight calendar totals. Selecting another cutoff
+in this app does not change Android's own tracking boundary. Screen time here is
+entered manually and should cover the app day you select.
