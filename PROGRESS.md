@@ -49,3 +49,7 @@ weekly value. That was a scope/navigation issue, not a copy of records between d
 
 The date strip now shows daily counts, and future dates are labelled as plans.
 Current-day Home values and the seven-day focus trend have separate labels.
+
+## Live Home focus total
+
+The Home card includes elapsed time from a running or paused session on its start app day, plus saved focus minutes. The timer itself still shows time remaining. Finishing saves elapsed time once; cancellation discards the current session. Reports and the seven-day graph use saved time only.

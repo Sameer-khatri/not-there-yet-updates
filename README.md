@@ -18,7 +18,7 @@ use an APK download and Android's installation confirmation.
 
 ## Published files
 
-`web-15.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
+`web-15-r2.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
 describes a release. `release.sig` is its detached SHA256withRSA signature, checked
 against a public key pinned in the Android app. The private signing key is not here.
 
@@ -73,5 +73,10 @@ changing a highlighted date while leaving the weekly total on screen. Explicit
 Week/Month modes show labelled period totals. The date strip shows daily counts
 and future plans. No saved records or lower history calculations were changed.
 
-The Home focus graph is labelled as a seven-day trend; its large value still
-represents the selected day. Install through Settings → App updates.
+The Home Deep work card shows saved focus plus elapsed time from the current
+session, updating live. Earlier 90 minutes plus 20 minutes in progress shows
+110:00. Pauses freeze the elapsed time, and finishing saves it once. The graph
+shows saved minutes over seven days separately. Reports use saved sessions.
+
+This is still release 1.5, with internal build 16 so earlier 1.5 installations
+can receive the combined fixes. Install through Settings → App updates.

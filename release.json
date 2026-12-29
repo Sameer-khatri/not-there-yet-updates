@@ -8,14 +8,15 @@
     "Week and Month totals appear only when explicitly selected, with an elapsed-day scope note and no misleading single-day highlight.",
     "The date strip shows each day’s own completed/scheduled count, with future habits labelled as plans.",
     "The Home focus graph now labels its last-seven-days total separately from the current-day value.",
+    "Deep work shows today’s saved focus plus elapsed time in the active session, rather than its countdown. Pauses freeze elapsed time; completion saves it once.",
     "Date-navigation regression tests reproduce weekly 3/22 and 90 minutes, then verify separate daily totals for the 28th, 29th and 30th. Existing records and lower history calculations are unchanged."
   ],
   "web": {
-    "versionCode": 15,
+    "versionCode": 16,
     "minNativeVersionCode": 3,
-    "file": "web-15.zip",
-    "bytes": 798353,
-    "sha256": "5274b1e99be6a7458e2bbba1b335d5348a1c7902043d0d97af07dfc72b0b1620"
+    "file": "web-15-r2.zip",
+    "bytes": 798589,
+    "sha256": "3e0a5bdb8d51f68849eb20b5ead70d1aa4e10c2fe716fce439321032b40bc09f"
   },
   "android": {
     "versionCode": 3,
