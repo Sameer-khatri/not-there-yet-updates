@@ -38,3 +38,14 @@ Physical Android update installation was not tested during this release process.
 Only feature code and assets are published. No user's personal records, photos,
 recordings, backups, initial-state snapshot or private signing credentials are
 included in the release.
+
+## Choosing a report period
+
+Day is the default. A date tap, date picker, header date arrow or Progress calendar
+selection opens that date's Day report. Week/Month totals require explicitly
+selecting those modes. Their totals cover the displayed range through the current
+app day, so selecting another date within the same week previously showed the same
+weekly value. That was a scope/navigation issue, not a copy of records between dates.
+
+The date strip now shows daily counts, and future dates are labelled as plans.
+Current-day Home values and the seven-day focus trend have separate labels.

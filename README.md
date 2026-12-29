@@ -18,7 +18,7 @@ use an APK download and Android's installation confirmation.
 
 ## Published files
 
-`web-14.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
+`web-15.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
 describes a release. `release.sig` is its detached SHA256withRSA signature, checked
 against a public key pinned in the Android app. The private signing key is not here.
 
@@ -65,3 +65,13 @@ for the metric definitions and validation scope.
 
 Install from Settings → App updates. The Android 1.2 APK and signing identity are
 unchanged. This full feature package includes the previous 1.3 features.
+
+## Feature release 1.5 — Daily vs weekly scope
+
+Progress defaults to Day. Tapping any date opens its daily report, rather than
+changing a highlighted date while leaving the weekly total on screen. Explicit
+Week/Month modes show labelled period totals. The date strip shows daily counts
+and future plans. No saved records or lower history calculations were changed.
+
+The Home focus graph is labelled as a seven-day trend; its large value still
+represents the selected day. Install through Settings → App updates.

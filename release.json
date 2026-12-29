@@ -1,22 +1,21 @@
 {
   "schemaVersion": 1,
   "applicationId": "com.notthereyet.app",
-  "versionName": "1.4",
-  "publishedAt": "2026-12-28",
+  "versionName": "1.5",
+  "publishedAt": "2026-12-29",
   "notes": [
-    "Progress now groups habits/practice, training, health/screen and recorded money.",
-    "Future plans, duplicate records and missing values no longer inflate actual totals. Zero entries remain distinct from missing data.",
-    "Workout days, actual sessions and routine completions are separate. Personal records include modern saved sessions and exclude future/planned training.",
-    "Streak history includes paused/resumed routines, excludes unscheduled days, and respects the selected date and personal-day cutoff.",
-    "Period comparisons use matching day counts. Recorded-day history opens the correct date. Vocabulary review history and new auto-reading evidence stay consistent after edits/deletions.",
-    "28 automated Progress scenarios and phone-layout/browser checks passed. Existing records and preferences are preserved."
+    "Progress opens in Day view. Tapping a date, date arrow or calendar date opens that date’s daily report.",
+    "Week and Month totals appear only when explicitly selected, with an elapsed-day scope note and no misleading single-day highlight.",
+    "The date strip shows each day’s own completed/scheduled count, with future habits labelled as plans.",
+    "The Home focus graph now labels its last-seven-days total separately from the current-day value.",
+    "Date-navigation regression tests reproduce weekly 3/22 and 90 minutes, then verify separate daily totals for the 28th, 29th and 30th. Existing records and lower history calculations are unchanged."
   ],
   "web": {
-    "versionCode": 14,
+    "versionCode": 15,
     "minNativeVersionCode": 3,
-    "file": "web-14.zip",
-    "bytes": 797637,
-    "sha256": "ff016d9b06d863ff52592a4336c36659a66e57f5fbeff3c1b4561309d3afa035"
+    "file": "web-15.zip",
+    "bytes": 798353,
+    "sha256": "5274b1e99be6a7458e2bbba1b335d5348a1c7902043d0d97af07dfc72b0b1620"
   },
   "android": {
     "versionCode": 3,
