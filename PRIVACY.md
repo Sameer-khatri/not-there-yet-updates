@@ -5,6 +5,17 @@ recordings stay in local app storage unless you explicitly export or share them.
 Microphone permission is used for optional speaking recordings. Notification
 permission is used for habit reminders.
 
+In Android 1.3, photo capture delegates to the camera app after you choose Take
+photo. Only one temporary capture file is shared with that chosen camera. Gallery
+selection uses the system file picker, not broad photo-library access. Cropping
+and resizing run locally. Microphone capture stops when speaking practice pauses
+or the app is backgrounded. There is no always-on microphone.
+
+Reminder notifications have a private lock-screen version. One follow-up may be
+scheduled ten minutes after a habit reminder; opening the app cancels follow-ups.
+Notification sounds can be selected or silenced. Android notification and battery
+settings may affect sound and delivery timing.
+
 App updates contact this public GitHub Pages site and GitHub Releases to download
 release information and app files. This update mechanism sends no habits, financial
 records, journals, photos, recordings, or database backups to GitHub. GitHub may

@@ -2,13 +2,13 @@
 
 Feature releases and Android downloads for Not There Yet.
 
-- [Download Android 1.2](https://github.com/Sameer-khatri/not-there-yet-updates/releases/tag/v1.2)
+- [Download Android 1.3](https://github.com/Sameer-khatri/not-there-yet-updates/releases/tag/v1.6)
 - [Update site](https://sameer-khatri.github.io/not-there-yet-updates/)
 - [Signed release metadata](release.json)
 
 ## Updating an existing installation
 
-Install Android 1.2 over the existing app. Do not uninstall it. The app keeps the
+Install Android 1.3 over the existing app. Do not uninstall it. The app keeps the
 same application ID, signing certificate, local origin and IndexedDB database.
 Existing records take precedence over the empty new-install state.
 
@@ -18,7 +18,7 @@ use an APK download and Android's installation confirmation.
 
 ## Published files
 
-`web-15-r2.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
+`web-17.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
 describes a release. `release.sig` is its detached SHA256withRSA signature, checked
 against a public key pinned in the Android app. The private signing key is not here.
 
@@ -80,3 +80,25 @@ shows saved minutes over seven days separately. Reports use saved sessions.
 
 This is still release 1.5, with internal build 16 so earlier 1.5 installations
 can receive the combined fixes. Install through Settings → App updates.
+
+## Release 1.6 — review, routine and privacy
+
+Install Android 1.3 over the existing app. The package name, signing key, WebView
+origin and becoming/orbit database are unchanged. Do not uninstall. Android 1.2
+can discover the new APK through Settings → App updates; the release filename
+now satisfies its numeric-only filename validation. Future compatible feature
+updates continue to use the in-app downloader.
+
+- Product repurchases link to Money. Shelf totals open dated purchase history. Earlier shelf purchases can be linked to an existing expense before migration, preventing duplicate spending.
+- Move or remove one habit occurrence with Undo. Repeating schedule edits are separate. Accidental today occurrences can be removed when moving a start date to tomorrow.
+- Visual review: daily habit and focus charts, habit-by-day grid, completion-intensity calendar and equal-length period comparisons. Uses real saved records; no new daily logging chores.
+- Organised Settings and update page. Profile photo actions include gallery, camera, drag-to-position crop, zoom, preview and removal. Photos stay local.
+- Five notification icons by purpose, five original sound previews and a silent choice. Reminder text names the habit with a short motivational nudge; one ten-minute follow-up only if the app has not been opened.
+- Microphone recording is optional. Pausing or backgrounding releases capture. Permission status is separate from sound settings. Notifications use private lock-screen content.
+- Fixes the earlier update filename incompatibility. Android 1.3 is needed for the native notification and camera changes. Install over your existing app; do not uninstall.
+
+Validation: automated app logic, APK signature continuity, public-file privacy,
+asset freshness and bundle validation; browser checks at phone width. Physical
+Android installation, OEM camera/notification behaviour and background reminder
+timing have not been tested on a connected phone. Android battery policies can
+delay alarms, and system notification sound settings can override channel sound.

@@ -53,3 +53,15 @@ Current-day Home values and the seven-day focus trend have separate labels.
 ## Live Home focus total
 
 The Home card includes elapsed time from a running or paused session on its start app day, plus saved focus minutes. The timer itself still shows time remaining. Finishing saves elapsed time once; cancellation discards the current session. Reports and the seven-day graph use saved time only.
+
+## Release 1.6 review
+
+Charts use the same day-scoped report facts as export. The habit grid distinguishes
+completed, missed, pending today, planned and not scheduled. A one-day move removes
+the source opportunity and adds at most one on the destination date, with Undo.
+Pausing suppresses moved upcoming occurrences. Completed records are protected.
+Comparison uses equal elapsed portions of each period, never future plans.
+
+Shelf expenses are product-linked Money transactions. Earlier shelf prices remain
+labelled as legacy until explicitly linked or imported; they are not silently
+charged against a bank account. One product can have many purchase transactions.
