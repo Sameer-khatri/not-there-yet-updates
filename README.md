@@ -2,13 +2,13 @@
 
 Feature releases and Android downloads for Not There Yet.
 
-- [Download Android 1.3](https://github.com/Sameer-khatri/not-there-yet-updates/releases/tag/v1.6)
+- [Download Android 1.3.1](https://github.com/Sameer-khatri/not-there-yet-updates/releases/tag/v1.6)
 - [Update site](https://sameer-khatri.github.io/not-there-yet-updates/)
 - [Signed release metadata](release.json)
 
 ## Updating an existing installation
 
-Install Android 1.3 over the existing app. Do not uninstall it. The app keeps the
+Install Android 1.3.1 over the existing app. Do not uninstall it. The app keeps the
 same application ID, signing certificate, local origin and IndexedDB database.
 Existing records take precedence over the empty new-install state.
 
@@ -18,7 +18,7 @@ use an APK download and Android's installation confirmation.
 
 ## Published files
 
-`web-17.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
+`web-18.zip` contains the feature code, artwork, fonts and sound assets. `release.json`
 describes a release. `release.sig` is its detached SHA256withRSA signature, checked
 against a public key pinned in the Android app. The private signing key is not here.
 
@@ -83,7 +83,7 @@ can receive the combined fixes. Install through Settings → App updates.
 
 ## Release 1.6 — review, routine and privacy
 
-Install Android 1.3 over the existing app. The package name, signing key, WebView
+Install Android 1.3.1 over the existing app. The package name, signing key, WebView
 origin and becoming/orbit database are unchanged. Do not uninstall. Android 1.2
 can discover the new APK through Settings → App updates; the release filename
 now satisfies its numeric-only filename validation. Future compatible feature
