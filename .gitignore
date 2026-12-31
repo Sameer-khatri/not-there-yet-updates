@@ -5,3 +5,4 @@ initial-state.json
 *backup*
 *.apk
 .env*
+!backup-check.html

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Check your Not There Yet backup</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f4f3;color:#19312d;font:16px/1.6 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:38px 20px}h1{font-size:32px;line-height:1.15;letter-spacing:-.04em}section{background:#fff;border:1px solid #dce8e2;border-radius:22px;padding:24px;margin:20px 0}label{display:block;font-weight:600}input{display:block;width:100%;margin:15px 0;font:inherit}input::file-selector-button{border:0;border-radius:10px;background:#d5f1e7;color:#185e50;padding:12px;font:inherit}small{color:#547169}.status{padding:16px;border-radius:12px;background:#e0f4eb}.error{background:#fff0e7;color:#80432c}table{border-collapse:collapse;width:100%}td{padding:10px 0;border-bottom:1px solid #ecf1ee}td:last-child{text-align:right;font-weight:700}[hidden]{display:none}</style></head><body><main><small>NOT THERE YET · BACKUP CHECK</small><h1>Check your phone backup before updating.</h1><p>Select a full backup exported from your existing phone app. This page checks the file without installing the new APK or touching your app’s records.</p><section><label for="file">Choose your full-backup JSON file</label><input id="file" type="file" accept=".json,application/json"><p id="status" role="status">No file selected.</p><div id="results" hidden><table><tbody id="counts"></tbody></table><p id="detail"></p></div></section><section><b>Your file stays on this device.</b><p>This checker has no upload or restore function. Network connections are disabled by this page’s security policy. It cannot read the app database or change records.</p><p>For earlier backups without a checksum, readable structure and counts can be checked, but the original completeness cannot be proven. Compare the counts with your phone. A weekly report or routine export is not a full backup.</p><small>After a normal install-over update, the app retains the same database. Do not uninstall or clear storage. This checker is separate from that update.</small></section></main><script>
+const safeAmount=v=>Number.isFinite(Number(v))&&Number(v)>=0?Number(v):0;
+const validDateKey=d=>{if(typeof d!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d))return false;const t=new Date(d+'T12:00:00');return !isNaN(t)&&t.getFullYear()===+d.slice(0,4)&&t.getMonth()+1===+d.slice(5,7)&&t.getDate()===+d.slice(8,10)};
+function backupSummary(s){
+ const logs=Object.values(s.days||{}),all=s.items||[];
+ return {habits:(s.tasks||[]).length,entries:all.length,days:Object.keys(s.days||{}).length,photos:(s.avatar?1:0)+all.filter(t=>t.photo).length,recordings:logs.reduce((n,l)=>n+(l.recordings?.length||0)+(l.clip&&!l.recordings?.some(r=>r.src===l.clip)?1:0),0)+(s.speakingSession?.audio?1:0),transactions:all.filter(t=>t.kind==='Transaction').length};
+}
+function validateBackupState(s){
+ if(!s||s.version!==1||!Array.isArray(s.tasks)||!Array.isArray(s.items)||!s.days||Array.isArray(s.days)||typeof s.days!=='object')throw Error('This is not a full Not There Yet backup.');
+ const id=t=>t&&typeof t.id==='string'&&/^[a-z0-9_:-]+$/i.test(t.id);
+ if(!s.tasks.every(t=>id(t)&&typeof t.name==='string'&&(typeof t.days==='string'||t.freq==='every')))throw Error('Some habit records are incomplete.');
+ if(!s.items.every(t=>id(t)&&typeof t.kind==='string'))throw Error('Some saved entries are incomplete.');
+ if(!Object.keys(s.days).every(validDateKey)||!Object.values(s.days).every(l=>l&&typeof l==='object'&&!Array.isArray(l)))throw Error('Some dated records are invalid.');
+ const image=/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=\r\n]+$/i,audio=/^data:audio\/[a-z0-9.+-]+(?:;codecs=[a-z0-9.+_-]+)?;base64,[a-z0-9+/=\r\n]+$/i;
+ if(s.avatar&&!image.test(s.avatar)||s.items.some(t=>t.photo&&!image.test(t.photo)))throw Error('A photo could not be validated. Nothing was changed.');
+ for(const l of Object.values(s.days))if(l.clip&&!audio.test(l.clip)||l.recordings&&(!Array.isArray(l.recordings)||l.recordings.some(r=>!r||!audio.test(r.src))))throw Error('A recording could not be validated. Nothing was changed.');
+ if(s.speakingSession?.audio&&!audio.test(s.speakingSession.audio))throw Error('The pending recording is invalid.');
+ function inspect(v,depth=0){if(depth>80)throw Error('The file is nested too deeply.');if(v&&typeof v==='object')for(const [k,x] of Object.entries(v)){if(['__proto__','prototype','constructor'].includes(k))throw Error('The file contains an unsupported property.');inspect(x,depth+1)}}inspect(s);
+ return backupSummary(s);
+}
+async function backupDigest(text){const bytes=new TextEncoder().encode(text),hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function inspectBackupText(text){
+ let file;try{file=JSON.parse(text)}catch{throw Error('This file is incomplete or is not valid JSON.')}
+ let payload=file,verified=false;
+ if(file?.format==='not-there-yet-backup'){
+  if(file.formatVersion!==1||file.checksum?.algorithm!=='SHA-256'||typeof file.checksum.value!=='string')throw Error('Unsupported backup format.');
+  if(await backupDigest(JSON.stringify(file.payload))!==file.checksum.value)throw Error('Backup integrity check failed. Nothing was restored.');
+  payload=file.payload;verified=true;
+ }
+ const summary=validateBackupState(payload);return {payload,summary,verified,createdAt:verified?file.createdAt:null};
+}
+
+document.getElementById('file').addEventListener('change',async e=>{const status=document.getElementById('status'),results=document.getElementById('results'),counts=document.getElementById('counts');results.hidden=true;counts.replaceChildren();const file=e.target.files[0];if(!file)return;status.className='status';status.textContent='Checking locally…';try{const r=await inspectBackupText(await file.text());status.textContent=r.verified?'Integrity check passed.':'Earlier full-backup format is readable.';for(const [label,value] of Object.entries(r.summary)){const tr=document.createElement('tr');for(const text of [label[0].toUpperCase()+label.slice(1),String(value)]){const td=document.createElement('td');td.textContent=text;tr.append(td)}counts.append(tr)}document.getElementById('detail').textContent=r.verified?'The payload checksum matches. Check that the record counts match what you expected from your phone.':'This file has no original checksum. Check these counts against your phone; this check cannot prove nothing was missing when the older file was created.';results.hidden=false;}catch(err){status.className='status error';status.textContent=err.message||'This file could not be checked. Nothing was changed.';}});
+</script></body></html>
