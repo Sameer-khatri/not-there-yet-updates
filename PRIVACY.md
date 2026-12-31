@@ -27,3 +27,15 @@ Uninstalling the app or clearing app storage can remove that local data. Use Ful
 backup in Settings before changing devices or uninstalling.
 
 This is an app update distribution site, not a cloud backup or sync service.
+
+Release 1.7 adds private on-device recovery copies, verified full-backup export,
+and read-only backup inspection. Recovery copies are not uploaded and do not
+survive uninstalling or clearing storage. Restore keeps a recovery copy of the
+current state before committing a replacement database state. New full backups
+include an integrity checksum; earlier full backups have no original checksum
+and can only be checked for readable structure and expected record counts.
+
+The exported notification sound provider exposes only public WAV assets from
+the signed feature bundle. It does not expose the database, photos, recordings,
+backups or recovery directory. No contacts, location, broad storage, or background
+microphone permissions were added.
