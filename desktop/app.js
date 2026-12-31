@@ -196,6 +196,9 @@ const ICONS = {
   flag: '<path d="M5 3v18M5 4h11l-2.5 4.5L16 13H5"/>',
   gear: '<path d="m10 3-.7 2.1-2 .9-2-.4-2 3.5 1.4 1.6v2.5l-1.4 1.7 2 3.5 2-.4 2 .9L10 21h4l.7-2.1 2-.9 2 .4 2-3.5-1.4-1.7v-2.5l1.4-1.6-2-3.5-2 .4-2-.9L14 3Z"/><circle cx="12" cy="12" r="3"/>',
   download: '<path d="M12 3.5v11M7.5 10 12 14.5 16.5 10M4.5 19.5h15"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  trash: '<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',
   dumbbell: '<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>'
 }
 const ico = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.target}</svg>`
@@ -489,7 +492,7 @@ function summaryView() {
           </div>
         </div>
         <div class="pin-viz">${data.viz}</div>
-      `, def.action, 'pin-card tone-' + def.color)
+      `, def.action, 'pin-card tone-' + def.color + ' pin-' + key)
     }).join('')}</div>`
 
   const focusPill = S.timer
@@ -2001,7 +2004,7 @@ function progressTab() {
 
 function week() { return range(7).map(i => add(day, i - (date(day).getDay() + 6) % 7)) }
 function weekStrip() {
-  return '<div class="progress-date-hint">Tap a date for its daily report</div><div class="week-strip">'+week().map(d=>{const a=progressCounts(d),future=d>now(),text=future?(a.n?'Plan':'—'):a.n?a.v+'/'+a.n:'—';return '<button type="button" class="'+(reportMode==='Day'&&d===day?'active':'')+'" aria-label="'+esc(fmtLong(d)+' · '+(future?a.n+' habits planned':a.n?a.v+' of '+a.n+' habits complete':'No habits scheduled'))+'" onclick="selectProgressDay(\''+d+'\')">'+fmt(d)[0]+'<b>'+date(d).getDate()+'</b><small class="progress-date-count">'+text+'</small><em><i style="width:'+(future?0:a.p)+'%"></i></em></button>'}).join('')+'</div>'
+  return '<div class="progress-date-hint">Tap a date · Swipe for another week</div><div class="week-strip" onpointerdown="beginProgressSwipe(event)">'+week().map(d=>{const a=progressCounts(d),future=d>now(),text=future?(a.n?'Plan':'—'):a.n?a.v+'/'+a.n:'—';return '<button type="button" class="'+(reportMode==='Day'&&d===day?'active':'')+'" aria-label="'+esc(fmtLong(d)+' · '+(future?a.n+' habits planned':a.n?a.v+' of '+a.n+' habits complete':'No habits scheduled'))+'" onclick="selectProgressDay(\''+d+'\')">'+fmt(d)[0]+'<b>'+date(d).getDate()+'</b><small class="progress-date-count">'+text+'</small><em><i style="width:'+(future?0:a.p)+'%"></i></em></button>'}).join('')+'</div>'
 }
 function selectProgressDay(d){if(!validDateKey(d))return;day=d;reportMode='Day';render()}
 

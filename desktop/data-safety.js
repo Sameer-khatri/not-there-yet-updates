@@ -25,7 +25,7 @@ function freezeBackupTimers(s,at=Date.now()){
 }
 async function makeBackupEnvelope(state=S){
  const payload=freezeBackupTimers(JSON.parse(JSON.stringify(state)));validateBackupState(payload);
- return {format:'not-there-yet-backup',formatVersion:1,createdAt:new Date().toISOString(),appRelease:'1.7',checksum:{algorithm:'SHA-256',value:await backupDigest(JSON.stringify(payload))},payload};
+ return {format:'not-there-yet-backup',formatVersion:1,createdAt:new Date().toISOString(),appRelease:'1.8',checksum:{algorithm:'SHA-256',value:await backupDigest(JSON.stringify(payload))},payload};
 }
 async function inspectBackupText(text){
  let file;try{file=JSON.parse(text)}catch{throw Error('This file is incomplete or is not valid JSON.')}
