@@ -21,3 +21,7 @@ Install over the existing app; do not uninstall or clear storage. The signing id
 Android emulator tests populated the older Android 1.2 app with synthetic notes, habits, photos, audio and money records, installed the new APK over it and verified all fixture fields. Backup round-trip, damaged files, aborted writes, native recovery corruption and read-back export outcomes were tested. These synthetic tests do not verify the user’s actual phone backup.
 
 GitHub Pages and the raw repository are independently signed update sources; the app chooses the newest valid release. Published ZIPs and APKs are immutable. `release.json` and `release.sig` describe the current release. Private signing keys and data are not in this repository.
+
+## Check an existing phone backup before installing
+
+[Open the local-only backup checker](https://sameer-khatri.github.io/not-there-yet-updates/backup-check.html). The selected JSON is read in your browser, never uploaded. The page cannot restore or change your app database. Earlier raw backups have no original checksum; compare the displayed counts with your phone.
